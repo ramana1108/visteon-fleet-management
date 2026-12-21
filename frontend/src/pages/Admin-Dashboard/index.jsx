@@ -3,7 +3,6 @@ import Navbar from "../../components/navbar";
 import Sidebar from "../../components/sidebar";
 import Card from "../../components/card";
 import { Route } from "react-router-dom";
-import { DateCalendar } from "@mui/x-date-pickers";
 import ScrollableSidebar from "../../components/supplier-sidebar";
 
 import Statscard from "../../components/statscard";
