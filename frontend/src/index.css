@@ -1,0 +1,93 @@
+@import "../node_modules/@syncfusion/ej2-base/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-buttons/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-calendars/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-dropdowns/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-inputs/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-lists/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-navigations/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-popups/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-splitbuttons/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-react-schedule/styles/material.css";
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+input[type="text"]:focus ~ .input-text,
+input[type="text"]:not(:placeholder-shown) ~ .input-text {
+  @apply text-[#484b6a] transform -translate-y-5 -translate-x-2 scale-75;
+}
+
+input[type="text"]:focus ~ .input-text,
+input[type="text"]:not(:placeholder-shown) ~ .input-text,
+input[type="password"]:focus ~ .input-text,
+input[type="password"]:not(:placeholder-shown) ~ .input-text {
+  @apply transform -translate-y-6 -translate-x-2 scale-75;
+}
+* {
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Add this to your CSS file */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #4b5563 #e5e7eb;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-thumb-gray-400 {
+  background-color: #4b5563;
+}
+
+.scrollbar-track-gray-200 {
+  background-color: #e5e7eb;
+}
+
+.scrollbar-thumb-gray-400:hover {
+  background-color: #6b7280;
+}
+
+
+
+.scroll-right-bar::-webkit-scrollbar{
+  display: none;
+}
+/* @font-face {
+  font-family: 'Poppin';
+  src: url('../assets/Fonts/Poppins-Black.ttf') format('truetype'),
+       url('../assets/Fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+} */
+.scroller {
+  /* width: 300px;
+  height: 100px; */
+  /* overflow-y: scroll;
+  scrollbar-color: #007 #bada55; */
+}
+
+
+.dx-scheduler-date-table-cell {
+  height: 200px !important; /* Ensure the height is applied */
+  width: 200px !important;  /* Optionally increase width if necessary */
+  padding: 10px !important; /* Adjust padding if needed */
+}
+
+/* Add this to your CSS or styled-components */
+.Paper::-webkit-scrollbar {
+  width: 0px;  /* Hides the scrollbar */
+}
+
+.Paper {
+  -ms-overflow-style: none;  /* Internet Explorer and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+
+body {
+  font-family: 'Roboto', sans-serif;
+}
+

@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+
+  mongo:
+    image: mongo:latest
+    container_name: mongo
+    ports:
+      - "27017:27017"  # Maps port 27017 on host to port 27017 in the container
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin  # MongoDB admin username
+      - MONGO_INITDB_ROOT_PASSWORD=adkjbwrlhjSJHDBSJHB  # MongoDB admin password
+    volumes:
+      - ./mongo-data:/data/db
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
