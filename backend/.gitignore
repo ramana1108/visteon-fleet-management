@@ -4,6 +4,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 mongo-data/
+backups/
 # Environment variables
 .env
 .DS_Store

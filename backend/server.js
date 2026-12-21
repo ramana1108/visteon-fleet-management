@@ -1,4 +1,5 @@
 import express from "express";
+import mongoose from "mongoose";
 import connectDb from "./config/db.js";
 import dotenv from "dotenv";
 import cors from "cors";
@@ -24,7 +25,6 @@ import {
 dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
-connectDb();
 app.use(cors());
 app.use(express.json());
 
@@ -56,6 +56,51 @@ app.get("/health-check", (req, res) => {
         <h1>Server is healthy</h1>
       </div>
     `);
+});
+
+app.get("/api/health", async (req, res) => {
+  const readyState = mongoose.connection?.readyState ?? 0;
+  const dbName = mongoose.connection?.db?.databaseName || null;
+  let userCollections = null;
+  if (readyState === 1 && mongoose.connection?.db) {
+    try {
+      const db = mongoose.connection.db;
+      const [
+        admins,
+        plantAdmins,
+        suppliers,
+        supplierAllocations,
+        bookedSlots,
+        dcReports,
+        configuration,
+      ] = await Promise.all([
+        db.collection("users").countDocuments(),
+        db.collection("plant_admins").countDocuments(),
+        db.collection("suppliers").countDocuments(),
+        db.collection("supplier_allocations").countDocuments(),
+        db.collection("bookedslots").countDocuments(),
+        db.collection("dc_reports").countDocuments(),
+        db.collection("Configuration").countDocuments(),
+      ]);
+      userCollections = {
+        admins,
+        plantAdmins,
+        suppliers,
+        supplierAllocations,
+        bookedSlots,
+        dcReports,
+        configuration,
+      };
+    } catch {
+      userCollections = null;
+    }
+  }
+  res.status(readyState === 1 ? 200 : 503).json({
+    status: readyState === 1 ? "healthy" : "degraded",
+    dbConnected: readyState === 1,
+    database: dbName,
+    counts: userCollections,
+  });
 });
 
 
@@ -245,29 +290,35 @@ app.get('/api/book-slots', authMiddleware, async (req, res) => {
 // Book slot route
 app.use("/api", bookSlotRoute); // Ensure this is correct
 
-// Start the server once with explicit EADDRINUSE handling
-const server = app.listen(PORT, () => {
-  console.log(`Server listening on port ${PORT}`);
-  ensureSlotBookingIndexes();
-  verifyEmailTransport();
-});
+// Start HTTP server only after MongoDB connection and indexes are verified
+const startServer = async () => {
+  await connectDb();
+  await ensureSlotBookingIndexes();
 
-server.on("error", (err) => {
-  if (err.code === "EADDRINUSE") {
-    console.error(
-      `Port ${PORT} is already in use. Another backend instance or process may already be running on port ${PORT}. Stop the existing process before starting a new instance.`
-    );
-    process.exit(1);
-  }
-  console.error("Server failed to start:", err);
-  process.exit(1);
-});
-
-const shutdown = () => {
-  server.close(() => {
-    process.exit(0);
+  const server = app.listen(PORT, () => {
+    console.log(`Server listening on port ${PORT}`);
+    verifyEmailTransport();
   });
+
+  server.on("error", (err) => {
+    if (err.code === "EADDRINUSE") {
+      console.error(
+        `Port ${PORT} is already in use. Another backend instance or process may already be running on port ${PORT}. Stop the existing process before starting a new instance.`
+      );
+      process.exit(1);
+    }
+    console.error("Server failed to start:", err);
+    process.exit(1);
+  });
+
+  const shutdown = () => {
+    server.close(() => {
+      process.exit(0);
+    });
+  };
+
+  process.on("SIGINT", shutdown);
+  process.on("SIGTERM", shutdown);
 };
 
-process.on("SIGINT", shutdown);
-process.on("SIGTERM", shutdown);
+startServer();
